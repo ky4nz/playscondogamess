@@ -28,18 +28,30 @@
             animation: spin-reverse 1s linear infinite;
         }
         .loader-gem {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 40px; height: 40px; background: linear-gradient(135deg, #a855f7, #ec4899);
-            border-radius: 10px; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
-        }
-        .loader-gem i { font-size: 18px; color: #fff; }
-        .loading-title { margin-top: 30px; font-weight: 700; font-size: 18px; letter-spacing: 2px; }
-        .loading-title span { background: linear-gradient(90deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .loading-bar-track { width: 220px; height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; margin-top: 18px; overflow: hidden; }
-        .loading-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #a855f7, #ec4899); border-radius: 4px; transition: width 0.2s ease; }
-        .loading-text { font-size: 12px; color: #9ca3af; margin-top: 12px; letter-spacing: 0.5px; }
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
+.loader-gem img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: none;
+}
+
+.loading-title { margin-top: 30px; font-weight: 700; font-size: 18px; letter-spacing: 2px; }
+.loading-title span { background: linear-gradient(90deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.loading-bar-track { width: 220px; height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; margin-top: 18px; overflow: hidden; }
+.loading-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #a855f7, #ec4899); border-radius: 4px; transition: width 0.2s ease; }
+.loading-text { font-size: 12px; color: #9ca3af; margin-top: 12px; letter-spacing: 0.5px; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes spin-reverse { to { transform: rotate(-360deg); } }
 
@@ -176,17 +188,22 @@
 <body>
 
     <!-- ===== LOADING SCREEN ===== -->
-    <div id="loading-screen">
-        <div style="position:relative; width:90px; height:90px;">
-            <div class="loader-ring"></div>
-            <div class="loader-gem"><i class="fa-solid fa-gem"></i></div>
+<div id="loading-screen">
+    <div style="position:relative; width:90px; height:90px;">
+        <div class="loader-ring"></div>
+        <div class="loader-gem">
+            <img src="/image/roblox-logo.png" alt="Roblox">
         </div>
-        <div class="loading-title">WELCOME TO <span>CONDO GAMES</span></div>
-        <div class="loading-bar-track">
-            <div class="loading-bar-fill" id="loading-bar"></div>
-        </div>
-        <div class="loading-text" id="loading-text">Loading...</div>
     </div>
+
+    <div class="loading-title">WELCOME TO <span>CONDO GAMES</span></div>
+
+    <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loading-bar"></div>
+    </div>
+
+    <div class="loading-text" id="loading-text">Loading...</div>
+</div>
 
     <!-- ===== APP CONTENT ===== -->
     <div id="app-content">
