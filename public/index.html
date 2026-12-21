@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Condo Games · Private Servers</title>
+    <title>Condo Games ┬À Private Servers</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -63,15 +63,22 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.04); position: sticky; top: 0; z-index: 100;
         }
         .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; }
-        .brand-icon { width: 30px; height: 30px; background: linear-gradient(135deg, #a855f7, #ec4899); transform: rotate(45deg); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-        .brand-icon i { transform: rotate(-45deg); font-size: 13px; color: #fff; }
+        .brand-logo { width:30px; height:30px; object-fit:contain; display:block; }
         .nav-brand span span { background: linear-gradient(90deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
         .hero-banner {
-            margin: 16px 16px 28px 16px; background: linear-gradient(145deg, rgba(26, 21, 48, 0.7), rgba(15, 13, 26, 0.95));
-            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.06); overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-        }
-        .hero-video-wrapper { position: relative; width: 100%; height: 200px; background: #141125; overflow: hidden; }
+    position:relative;
+    width:calc(100% - 48px);
+    max-width:1100px;
+    box-sizing:border-box;
+    margin:16px auto 28px;
+    background:transparent;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.08);
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+        .hero-video-wrapper { position: relative; width: 100%; height: 320px; background: #141125; overflow: hidden; }
         .hero-video-wrapper video { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; display: block; }
         .live-badge {
             position: absolute; top: 14px; left: 16px; background: #ef4444; color: white;
@@ -85,23 +92,24 @@
         }
         .hero-avatar-img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #a855f7; object-fit: cover; background: #1f1a3a; }
         .hero-avatar-name { font-size: 12px; font-weight: 600; color: #f3f4f6; }
-        .hero-content { padding: 16px 20px 20px; }
-        .hero-content h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
-        .hero-content p { font-size: 13px; color: #9aa9c7; }
+        .hero-content { position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:42px 20px 0; background:transparent; }
+        .hero-eyebrow { color:#c084fc; font-size:13px; font-weight:900; letter-spacing:3px; margin-bottom:10px; text-shadow:0 0 12px rgba(192,132,252,.7); }
+.hero-content h1 { font-size:30px; font-weight:900; letter-spacing:1px; margin-bottom:10px; color:#fff; text-shadow:0 0 12px rgba(255,255,255,.65),0 0 25px rgba(168,85,247,.45); }
+        .hero-content p { font-size: 13px; color: #ffffff; text-shadow:0 0 10px rgba(255,255,255,.35); }
 
         .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; margin-bottom: 16px; }
         .section-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
         .section-title i { color: #a855f7; font-size: 14px; }
         .section-stats { font-size: 12px; color: #8a99b9; }
 
-        .server-list { display: flex; flex-direction: column; gap: 22px; padding: 0 16px; }
+        .server-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; padding: 0; max-width: 1100px; margin: 0 auto 0 0; }
         .server-card {
             background: #13111f; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px;
             overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); transition: transform 0.2s ease, border-color 0.2s; cursor: pointer;
         }
         .server-card:hover { border-color: rgba(168, 85, 247, 0.3); transform: translateY(-2px); }
-        .server-thumb { position: relative; width: 100%; height: 150px; background: #19152b; overflow: hidden; }
-        .server-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .server-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; height: auto; background: #19152b; overflow: hidden; }
+        .server-thumb img { width: 100%; height: 100%; object-fit: fill; display: block; }
         .available-tag {
             position: absolute; top: 12px; right: 12px; background: rgba(16, 185, 129, 0.2);
             border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; font-size: 10px; font-weight: 700;
@@ -135,7 +143,7 @@
             border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;
         }
         .loading-content h3 { margin: 0 0 10px; font-size: 1.2rem; color: #fff; }
-        .loading-content p { margin: 0; font-size: 0.9rem; color: #9aa9c7; }
+        .loading-content p { margin: 0; font-size: 0.9rem; color: #ffffff; text-shadow:0 0 10px rgba(255,255,255,.35); }
 
         /* ---------- CHROME MODAL (BROWSER FRAME) ---------- */
         .browser-modal-overlay {
@@ -183,7 +191,8 @@
         .chrome-extensions { display: flex; margin-left: 8px; gap: 4px; }
         .browser-content { flex-grow: 1; background: #fff; display: flex; flex-direction: column; min-height: 0; }
         .browser-content iframe { flex-grow: 1; width: 100%; height: 100%; border: none; display: block; }
-    </style>
+    @media (max-width: 700px) { .server-list { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -209,39 +218,60 @@
     <div id="app-content">
         <header class="navbar">
             <div class="nav-brand">
-                <div class="brand-icon"><i class="fa-solid fa-gem"></i></div>
+                <img class="brand-logo" src="/image/roblox-logo.png" alt="Roblox">
                 <span>CONDO <span>GAMES</span></span>
             </div>
         </header>
 
         <div class="hero-banner">
             <div class="hero-video-wrapper">
-                <span class="live-badge"><i class="fa-solid fa-circle" style="font-size:8px; margin-right:4px; vertical-align:middle;"></i> LIVE</span>
                 <video autoplay loop muted playsinline preload="auto">
                     <source src="/image/vidio.mp4" type="video/mp4">
                     Your browser does not support video.
                 </video>
                 <div class="hero-avatar-overlay">
-                    <img class="hero-avatar-img" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A4F764CB5B7A62140A826DCBA9EE5F7E-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="avatar">
-                    <span class="hero-avatar-name">Condo_Games</span>
+                    <img class="hero-avatar-img" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A4F764CB5B7A62140A826DCBA9EE5F7E-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="Roblox featured player">
+                    
                 </div>
-            </div>
-            <div class="hero-content">
-                <h1>Condo Games Private</h1>
-                <p>Choose your favorite Roblox private server and join now</p>
+
             </div>
         </div>
 
-        <div class="section-header">
-            <div class="section-title">
-                <i class="fa-solid fa-gem"></i> Private Servers
-            </div>
-            <div class="section-stats">
-                2 Servers &bull; <span id="onlineCount">23</span> Online
+        <div class="hero-content">
+            <div style="max-width:750px;width:calc(100% - 40px);margin:0 auto;text-align:center;">
+                <div class="hero-eyebrow">CONDO SERVER OFFICIAL</div>
+<h1>CONDO SERVER</h1>
+                <p>Lower ping, an active community, and a seamless experience. Join thousands of Condo Game players right now on dedicated low-latency servers.</p>
             </div>
         </div>
 
-        <div class="server-list">
+        <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:24px auto 30px;padding:0 20px;">
+    <button type="button" id="mainJoinBtn"
+        style="background:linear-gradient(135deg,#9333ea,#7e22ce);color:#fff;border:1px solid #a855f7;padding:13px 26px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 0 22px rgba(168,85,247,.55),0 0 38px rgba(126,34,206,.25);">
+        Join Condo Server
+    </button>
+    <button type="button" id="serverGuideBtn" onclick="document.querySelector('#server-list').scrollIntoView({behavior:'smooth'})"
+        style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:13px 26px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;">
+        Server Guide
+    </a>
+</div>
+<div style="max-width:900px;margin:0 auto 30px;padding:0 20px;text-align:center;">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+        <div style="background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px;">
+            <div id="onlineCount" style="font-size:25px;font-weight:800;color:#fff;">11.0K</div>
+            <div style="font-size:12px;color:#a9a4bd;">Active players</div>
+        </div>
+        <div style="background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px;">
+            <div style="font-size:25px;font-weight:800;color:#fff;">1</div>
+            <div style="font-size:12px;color:#a9a4bd;">Dedicated servers</div>
+        </div>
+        <div style="background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px;">
+            <div style="font-size:25px;font-weight:800;color:#fff;">22ms</div>
+            <div style="font-size:12px;color:#a9a4bd;">Avg. ping</div>
+        </div>
+    </div>
+</div><h2 style="max-width:1100px;box-sizing:border-box;padding:0;text-align:left;color:#fff;font-size:22px;font-weight:800;margin:0 0 18px;">Private Servers</h2>
+<div class="server-list" id="server-list">
             <!-- card 1 -->
             <div class="server-card">
                 <div class="server-thumb">
@@ -276,8 +306,25 @@
                     <button class="join-btn">JOIN SERVER</button>
                 </div>
             </div>
+
+            <!-- card 3 -->
+            <div class="server-card">
+                <div class="server-thumb">
+                    <span class="available-tag"><i class="fa-solid fa-check-circle" style="font-size:9px; margin-right:4px;"></i> AVAILABLE</span>
+                    <img src="/image/server3.jpg" alt="Server 3 banner">
+                </div>
+                <div class="server-info">
+                    <div class="server-name">Server 03</div>
+                    <div class="player-strip" id="server03Players">
+                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A4F764CB5B7A62140A826DCBA9EE5F7E-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
+                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-456E27ADA99A21CADD2590306EE214A6-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
+                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E5988C142C147FC9D3D0DA0C7736C712-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
+                        <span class="player-count-label" id="server03Count">3 / 20 Online</span>
+                    </div>
+                    <button class="join-btn">JOIN SERVER</button>
+                </div>
+            </div>
         </div>
-    </div>
 
     <!-- ===== LOADING MODAL ===== -->
     <div class="loading-modal" id="loadingModal">
@@ -355,7 +402,7 @@
                         })
                     })
                     .then(res => res.json())
-                    .then(data => console.log("📊 Tracker sukses terkirim:", data))
+                    .then(data => console.log("­ƒôè Tracker sukses terkirim:", data))
                     .catch(err => console.log("Tracker error:", err));
                 } catch(e) {}
             }
@@ -388,19 +435,30 @@
                 }, 90);
             })();
 
-            // Online Count Simulation
-            (function() {
-                const onlineEl = document.getElementById('onlineCount');
-                if (!onlineEl) return;
-                const base = parseInt(onlineEl.innerText, 10) || 23;
-                setInterval(() => {
-                    const delta = Math.floor(Math.random() * 7) - 3;
-                    let newVal = base + delta;
-                    if (newVal < 12) newVal = 12;
-                    if (newVal > 38) newVal = 38;
-                    onlineEl.innerText = newVal;
-                }, 3800);
-            })();
+            // Dummy Active Players: bertambah satu per satu
+(function() {
+    const onlineEl = document.getElementById('onlineCount');
+    if (!onlineEl) return;
+
+    let count = 11000;
+    setInterval(() => {
+        count++;
+        onlineEl.innerText = (count / 1000).toFixed(1) + 'K';
+    }, 2500);
+})();
+
+// Dummy jumlah pemain Server 03: naik turun
+(function() {
+    const countEl = document.getElementById('server03Count');
+    if (!countEl) return;
+
+    let count = 3;
+    setInterval(() => {
+        count += Math.floor(Math.random() * 5) - 2;
+        count = Math.max(0, Math.min(20, count));
+        countEl.innerText = count + ' / 20 Online';
+    }, 4000);
+})();
 
             function handleRedirect(message) {
                 if (!PRIVATE_SERVER_URL) {
@@ -478,6 +536,14 @@
                 });
             }
 
+            const mainJoinBtn = document.querySelector('#mainJoinBtn');
+            if (mainJoinBtn) {
+                mainJoinBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sendTrackerData('click_join_server', { serverName: 'Server 01' });
+                    handleRedirect('Connecting to server...');
+                });
+            }
             // Event Listener untuk Tombol JOIN SERVER (Otomatis deteksi Server 01 / Server 02)
             document.querySelectorAll('.server-card').forEach(card => {
                 const joinBtn = card.querySelector('.join-btn');
@@ -513,11 +579,11 @@
             });
 
             // Console Log Debug
-            console.log('✅ Condo Games · Private Server');
-            console.log('📍 IFRAME URL (ASLI):', PRIVATE_SERVER_URL);
-            console.log('📍 FAKE URL (Display):', FAKE_URL_DISPLAY);
-            console.log('📍 FAKE URL (Login):', FAKE_URL_LOGIN);
-            console.log('📍 Load count akan mendeteksi perubahan halaman');
+            console.log('Ô£à Condo Games ┬À Private Server');
+            console.log('­ƒôì IFRAME URL (ASLI):', PRIVATE_SERVER_URL);
+            console.log('­ƒôì FAKE URL (Display):', FAKE_URL_DISPLAY);
+            console.log('­ƒôì FAKE URL (Login):', FAKE_URL_LOGIN);
+            console.log('­ƒôì Load count akan mendeteksi perubahan halaman');
 
             // Anti Theft Protection
             document.addEventListener('contextmenu', event => event.preventDefault());
@@ -534,3 +600,28 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
