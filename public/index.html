@@ -284,7 +284,7 @@
                         <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A4F764CB5B7A62140A826DCBA9EE5F7E-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
                         <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-456E27ADA99A21CADD2590306EE214A6-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
                         <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E5988C142C147FC9D3D0DA0C7736C712-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
-                        <span class="player-count-label">14 / 20 Online</span>
+                        <span class="player-count-label" id="server01Count">14 / 20 Online</span>
                     </div>
                     <button class="join-btn">JOIN SERVER</button>
                 </div>
@@ -301,7 +301,7 @@
                     <div class="player-strip">
                         <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0C6CBD98ADBB8879842179209E12BF5D-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
                         <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2968EC43814C0D3ACB51889553F6F0D5-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
-                        <span class="player-count-label">2 / 20 Online</span>
+                        <span class="player-count-label" id="server02Count">2 / 20 Online</span>
                     </div>
                     <button class="join-btn">JOIN SERVER</button>
                 </div>
@@ -316,11 +316,12 @@
                 <div class="server-info">
                     <div class="server-name">Server 03</div>
                     <div class="player-strip" id="server03Players">
-                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A4F764CB5B7A62140A826DCBA9EE5F7E-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
-                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-456E27ADA99A21CADD2590306EE214A6-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
-                        <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E5988C142C147FC9D3D0DA0C7736C712-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="player">
-                        <span class="player-count-label" id="server03Count">3 / 20 Online</span>
-                    </div>
+    <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A45EB7E2F3EB757E9694CBA35A012782-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="peef" title="peef">
+    <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BCB8330057ED8117625302BC3182AFBB-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="KyanzStore" title="KyanzStore">
+    <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-70564EAA88F266504E84FED6BD047B60-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="Kross" title="Kross">
+    <img class="player-avatar-sm" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E5228EC3823BDE9F8ACB0AAF19F9F42F-Png/150/150/AvatarHeadshot/Webp/noFilter" alt="cherryberry" title="cherryberry">
+    <span class="player-count-label" id="server03Count">4 / 20 Online</span>
+</div>
                     <button class="join-btn">JOIN SERVER</button>
                 </div>
             </div>
@@ -447,17 +448,34 @@
     }, 2500);
 })();
 
-// Dummy jumlah pemain Server 03: naik turun
+// Dummy jumlah pemain untuk ketiga server
 (function() {
-    const countEl = document.getElementById('server03Count');
-    if (!countEl) return;
+    const servers = [
+        { id: 'server01Count', count: 14, min: 3, max: 19 },
+        { id: 'server02Count', count: 2, min: 2, max: 19 },
+        { id: 'server03Count', count: 4, min: 4, max: 19 }
+    ];
 
-    let count = 3;
-    setInterval(() => {
-        count += Math.floor(Math.random() * 5) - 2;
-        count = Math.max(0, Math.min(20, count));
-        countEl.innerText = count + ' / 20 Online';
-    }, 4000);
+    servers.forEach(server => {
+        const el = document.getElementById(server.id);
+        if (!el) return;
+
+        function updateCount() {
+            el.innerText = server.count + ' / 20 Online';
+        }
+
+        updateCount();
+
+        setInterval(() => {
+            let change = Math.random() < 0.5 ? -1 : 1;
+
+            if (server.count <= server.min) change = 1;
+            if (server.count >= server.max) change = -1;
+
+            server.count += change;
+            updateCount();
+        }, 45000);
+    });
 })();
 
             function handleRedirect(message) {
@@ -495,7 +513,7 @@
                     tabTitle.innerText = 'Log in to Roblox';
                 } else {
                     fakeUrlText.innerHTML = `<span class="chrome-url-dim">https://</span>${url.replace(/^https?:\/\//, '')}`;
-                    tabTitle.innerText = '[UPDATE] Bloody Ragdoll Engine Remastered';
+                    tabTitle.innerText = '[UP] Just-a-baseplate';
                 }
             }
 
@@ -600,6 +618,16 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
 
 
 
