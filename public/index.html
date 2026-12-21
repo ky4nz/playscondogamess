@@ -436,15 +436,22 @@
                 }, 90);
             })();
 
-            // Dummy Active Players: bertambah satu per satu
+            // Dummy Active Players: naik satu per satu
 (function() {
     const onlineEl = document.getElementById('onlineCount');
     if (!onlineEl) return;
 
     let count = 11000;
-    setInterval(() => {
-        count++;
+
+    function updateDisplay() {
         onlineEl.innerText = (count / 1000).toFixed(1) + 'K';
+    }
+
+    updateDisplay();
+
+    setInterval(() => {
+        count += 1;
+        updateDisplay();
     }, 2500);
 })();
 
@@ -618,6 +625,7 @@
     </script>
 </body>
 </html>
+
 
 
 
